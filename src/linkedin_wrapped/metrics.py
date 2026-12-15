@@ -281,7 +281,7 @@ def compute_metrics(export: Export, config: dict[str, Any] | None = None) -> dic
     title_overrides = {str(k): str(v) for k, v in (config.get("post_titles") or {}).items()}
     topic_overrides = {str(k): str(v) for k, v in (config.get("post_topics") or {}).items()}
     images = {str(k): str(v) for k, v in (config.get("post_images") or {}).items()}
-    enrichment = load_enrichment(config.get("enrichment_file"))
+    enrichment = load_enrichment(config.get("enrichment_file"), base=config.get("_base"))
 
     engagements_total = sum(point.engagements for point in export.engagement)
     new_followers = sum(entry.new_followers for entry in export.followers_daily)

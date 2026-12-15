@@ -13,12 +13,16 @@ from __future__ import annotations
 import re
 import unicodedata
 import warnings
+import zipfile
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
 import openpyxl
+
+#: Ceiling on the total uncompressed size of an .xlsx, as a zip-bomb guard.
+MAX_UNCOMPRESSED_BYTES = 200 * 1024 * 1024
 
 __all__ = [
     "Export",
@@ -698,6 +702,26 @@ def find_export(where: str | Path = "private") -> Path:
     return matches[0]
 
 
+def _reject_zip_bomb(path: Path) -> None:
+    """Refuse a workbook that would expand to absurd size.
+
+    An .xlsx is a zip. Normally it is your own export, but the skill lets an
+    agent point this at a file someone sent you, and openpyxl is explicit that
+    it is not hardened against hostile input.
+    """
+    try:
+        with zipfile.ZipFile(path) as archive:
+            expanded = sum(info.file_size for info in archive.infolist())
+    except (zipfile.BadZipFile, OSError):
+        return  # Let openpyxl produce the real error message.
+    if expanded > MAX_UNCOMPRESSED_BYTES:
+        raise ValueError(
+            f"{path.name} expands to {expanded / 1_000_000:.0f} MB, over the "
+            f"{MAX_UNCOMPRESSED_BYTES // 1_000_000} MB ceiling. A LinkedIn export is "
+            "a few hundred kilobytes; refusing to open this one."
+        )
+
+
 def parse_export(path: str | Path, *, strict: bool = False) -> Export:
     """Read a LinkedIn analytics export into an :class:`Export`.
 
@@ -706,6 +730,7 @@ def parse_export(path: str | Path, *, strict: bool = False) -> Export:
         strict: Raise instead of warning when an optional sheet is missing.
     """
     resolved = find_export(path)
+    _reject_zip_bomb(resolved)
     with warnings.catch_warnings():
         # openpyxl warns on every LinkedIn export; the workbook is still valid.
         warnings.filterwarnings("ignore", message="Workbook contains no default style")

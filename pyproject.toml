@@ -20,10 +20,13 @@ classifiers = [
 ]
 dependencies = [
   "openpyxl>=3.1",
+  # openpyxl uses defusedxml automatically when it is installed.
+  "defusedxml>=0.7.1",
   "Jinja2>=3.1",
   "PyYAML>=6.0",
   "playwright>=1.40",
-  "Pillow>=10.0",
+  # 10.0.1 carries the libwebp fix for CVE-2023-4863.
+  "Pillow>=10.0.1",
 ]
 
 [project.optional-dependencies]

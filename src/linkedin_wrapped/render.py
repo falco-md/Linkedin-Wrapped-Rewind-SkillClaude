@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import shutil
+import sys
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from pathlib import Path
@@ -99,7 +100,16 @@ def _launch(playwright: Any) -> Any:
         return playwright.chromium.launch()
     except Exception as first_error:  # noqa: BLE001 - we re-raise with context
         for candidate in _chromium_candidates():
-            if Path(candidate).exists():
+            if not Path(candidate).exists():
+                continue
+            try:
+                return playwright.chromium.launch(executable_path=candidate)
+            except Exception:  # noqa: BLE001 - retry unsandboxed, e.g. running as root
+                print(
+                    "Note: starting Chromium without its sandbox "
+                    f"({candidate}). Only local files are rendered.",
+                    file=sys.stderr,
+                )
                 return playwright.chromium.launch(
                     executable_path=candidate, args=["--no-sandbox"]
                 )
@@ -267,8 +277,13 @@ def _stage_images(
     def _stage(value: str | None) -> str | None:
         if not value:
             return None
-        if str(value).startswith(("http://", "https://", "data:")):
+        # A remote URL is fetched by Chromium at render time, so a config file
+        # someone shared with you would phone home. https and data: only.
+        if str(value).startswith(("https://", "data:")):
             return str(value)
+        if str(value).startswith("http://"):
+            warnings.append(f"Refusing to load an image over plain http: {value}")
+            return None
         if value in seen:
             return seen[value]
         source = resolve_path(value, base=base)

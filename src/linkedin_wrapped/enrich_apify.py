@@ -36,6 +36,11 @@ API_ROOT = "https://api.apify.com/v2"
 #: Published pay-per-event price for one post result, for the dry-run estimate.
 USD_PER_POST = 0.002
 TIMEOUT = 300
+#: Hard ceiling for one downloaded image. The URLs come from a third party, so
+#: a hostile host must not be able to fill the disk.
+MAX_IMAGE_BYTES = 20 * 1024 * 1024
+#: Suffixes we are willing to write. Anything else becomes ``.jpg``.
+ALLOWED_IMAGE_SUFFIXES = frozenset({".jpg", ".jpeg", ".png", ".webp", ".gif"})
 
 
 @dataclass
@@ -72,24 +77,62 @@ def _token() -> str | None:
     return None
 
 
-def _post(url: str, payload: dict[str, Any]) -> Any:
+def _http_opener() -> urllib.request.OpenerDirector:
+    """An opener that speaks HTTP(S) only.
+
+    ``urllib.request.urlopen`` installs ``FileHandler`` and ``FTPHandler``, so a
+    bare ``urlopen`` on a string from someone else's API will happily open
+    ``file:///home/you/.ssh/id_rsa``. This opener simply has no such handler.
+    """
+    opener = urllib.request.OpenerDirector()
+    for handler in (
+        urllib.request.ProxyHandler(),
+        urllib.request.HTTPHandler(),
+        urllib.request.HTTPSHandler(),
+        urllib.request.HTTPRedirectHandler(),
+        urllib.request.HTTPErrorProcessor(),
+    ):
+        opener.add_handler(handler)
+    return opener
+
+
+def _post(url: str, payload: dict[str, Any], token: str) -> Any:
     request = urllib.request.Request(
         url,
         data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json", "Accept": "application/json"},
+        headers={
+            # The token goes in a header, never in the query string: a URL is
+            # written to server logs, to any intercepting proxy, and onto
+            # urllib's HTTPError.url, where a printed traceback would leak it.
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+        },
         method="POST",
     )
-    with urllib.request.urlopen(request, timeout=TIMEOUT) as response:  # noqa: S310
+    with _http_opener().open(request, timeout=TIMEOUT) as response:
         return json.loads(response.read().decode("utf-8"))
 
 
 def _download(url: str, destination: Path) -> bool:
-    try:
-        with urllib.request.urlopen(url, timeout=60) as response:  # noqa: S310
-            destination.write_bytes(response.read())
-        return True
-    except (urllib.error.URLError, OSError):
+    """Fetch one image over HTTP(S), with a size ceiling.
+
+    Treated as untrusted input throughout: the actor chooses these URLs, not us.
+    """
+    if not url.lower().startswith(("http://", "https://")):
         return False
+    try:
+        with _http_opener().open(url, timeout=60) as response:
+            payload = response.read(MAX_IMAGE_BYTES + 1)
+    except (urllib.error.URLError, OSError, ValueError):
+        return False
+    if len(payload) > MAX_IMAGE_BYTES:
+        return False
+    try:
+        destination.write_bytes(payload)
+    except OSError:
+        return False
+    return True
 
 
 def _first_sentence(text: str, limit: int = 160) -> str:
@@ -114,14 +157,19 @@ def _extract(item: dict[str, Any]) -> dict[str, Any]:
                     if isinstance(entry, dict)
                     else entry
                 )
-                if isinstance(candidate, str) and candidate.startswith("http"):
+                if isinstance(candidate, str) and candidate.lower().startswith(
+                    ("http://", "https://")
+                ):
                     images.append(candidate)
-    if isinstance(item.get("image"), str):
-        images.append(item["image"])
+    single = item.get("image")
+    if isinstance(single, str) and single.lower().startswith(("http://", "https://")):
+        images.append(single)
     url = item.get("linkedinUrl") or item.get("url") or item.get("postUrl") or ""
     match = re.search(r"(?:share|ugcPost|activity)[-:](\d+)", str(url), re.IGNORECASE)
     return {
-        "id": match.group(1) if match else str(url),
+        # A real post id or nothing. This value becomes a filename and a key in
+        # enrichment.json, so the raw URL must never stand in for it.
+        "id": match.group(1) if match else "",
         "url": url,
         "text": text,
         "excerpt": _first_sentence(text),
@@ -170,12 +218,9 @@ def enrich(
         "includeReposts": True,
         "includeQuotePosts": True,
     }
-    endpoint = (
-        f"{API_ROOT}/acts/{ACTOR}/run-sync-get-dataset-items"
-        f"?{urllib.parse.urlencode({'token': token})}"
-    )
+    endpoint = f"{API_ROOT}/acts/{ACTOR}/run-sync-get-dataset-items"
     try:
-        items = _post(endpoint, payload)
+        items = _post(endpoint, payload, token)
     except urllib.error.HTTPError as error:
         detail = error.read().decode("utf-8", "replace")[:300]
         return EnrichResult(False, f"Apify returned HTTP {error.code}: {detail}")
@@ -198,8 +243,13 @@ def enrich(
         # licdn URLs carry an expiry (?e=...), so persist the bytes right away.
         local: list[str] = []
         for position, image_url in enumerate(record.pop("image_urls")[:3]):
-            suffix = Path(urllib.parse.urlparse(image_url).path).suffix or ".jpg"
+            suffix = Path(urllib.parse.urlparse(image_url).path).suffix.lower()
+            if suffix not in ALLOWED_IMAGE_SUFFIXES:
+                suffix = ".jpg"
             destination = cache_dir / f"{record['id']}_{position}{suffix}"
+            if destination.resolve().parent != cache_dir.resolve():
+                warnings.append(f"Refused an image path outside the cache for {record['id']}.")
+                continue
             if destination.exists() or _download(image_url, destination):
                 local.append(str(destination))
                 images_saved += 1
@@ -224,11 +274,17 @@ def enrich(
     )
 
 
-def load_enrichment(path: str | Path | None) -> dict[str, Any]:
-    """Read an ``enrichment.json`` if it exists; otherwise return ``{}``."""
+def load_enrichment(path: str | Path | None, *, base: Path | None = None) -> dict[str, Any]:
+    """Read an ``enrichment.json`` if it exists; otherwise return ``{}``.
+
+    ``base`` is the config file's own directory, so a relative path here means
+    the same thing it means for ``post_images`` and ``profile_photo``.
+    """
     if not path:
         return {}
-    candidate = Path(path)
+    candidate = Path(path).expanduser()
+    if not candidate.is_absolute() and base is not None:
+        candidate = base / candidate
     if not candidate.is_file():
         return {}
     try:
