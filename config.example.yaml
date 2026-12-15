@@ -1,0 +1,107 @@
+# ---------------------------------------------------------------------------
+# linkedin-wrapped - copy to config.yaml and edit. Every key is optional.
+# EN: nothing here invents numbers. It only supplies what the LinkedIn export
+#     cannot: your name, your language, and the titles/topics/images behind
+#     posts that the export identifies only by URL.
+# PT: nada aqui inventa números. Só fornece o que o export do LinkedIn não
+#     traz: seu nome, o idioma e os títulos/temas/imagens dos posts.
+# ---------------------------------------------------------------------------
+
+# Shown in the footer of every card. / Aparece no rodapé de todos os cards.
+author_name: "Your Name, MD"
+
+# Card language: en | pt   /   Idioma dos cards: en | pt
+lang: en
+
+# Printed in the terminal box on card 10.
+# Impresso na caixa de terminal do card 10.
+repo_url: "github.com/falco-md/Linkedin-Wrapped-Rewind-SkillClaude"
+
+# Circular photo on the cover. Any local image; cropped to a circle.
+# Foto circular da capa. Qualquer imagem local; recortada em círculo.
+profile_photo: private/me.jpg
+
+# Optional enrichment file written by `linkedin-wrapped enrich`.
+# Arquivo opcional gerado por `linkedin-wrapped enrich`.
+enrichment_file: private/enrichment.json
+
+# ---------------------------------------------------------------------------
+# Cards: switch any of them off. The "NN / 10" counter adjusts automatically.
+# Cards: desligue os que quiser. O contador "NN / 10" se ajusta sozinho.
+# Ids, in order: cover, reach, followers, most_viewed, most_engaged,
+#                different_topics, topics, readers, summary, make_your_own
+# ---------------------------------------------------------------------------
+cards:
+  cover: true
+  reach: true
+  followers: true
+  most_viewed: true
+  most_engaged: true
+  different_topics: true
+  topics: true
+  readers: true
+  summary: true
+  make_your_own: true
+
+# ---------------------------------------------------------------------------
+# Post titles. The export has no post text, so titles are derived from the URL
+# slug. Override any of them here, keyed by full URL or by the post id.
+# Títulos dos posts. O export não traz o texto; o título vem do slug da URL.
+# Sobrescreva aqui, usando a URL completa ou só o id do post.
+# ---------------------------------------------------------------------------
+post_titles:
+  # "7300000006173579121": "Mapping burn admissions across São Paulo state"
+
+# Topic per post, when the keyword rules below get one wrong.
+# Tema por post, quando as regras de palavra-chave erram.
+post_topics:
+  # "7300000006173579121": "Public health"
+
+# Real images for the post cards (04, 05, 06). Paths are relative to this file.
+# Imagens reais para os cards de post (04, 05, 06). Caminhos relativos a este arquivo.
+post_images:
+  # "7300000006173579121": private/cache/burns-map.png
+
+# ---------------------------------------------------------------------------
+# Topics. `rules` replaces the built-in keyword buckets entirely; the first
+# rule with the highest score wins, and a hashtag match counts double.
+# `aliases` renames raw slug tokens for the word cloud on card 07.
+# Temas. `rules` substitui as regras padrão; a primeira regra com maior
+# pontuação vence, e hashtag vale o dobro. `aliases` renomeia termos na nuvem.
+# Colours / cores: violet, lime, coral, pink, sky
+# ---------------------------------------------------------------------------
+topics:
+  rules:
+    - label: "Clinical trials"
+      color: sky
+      keywords: [ppcr, trial, trials, protocol, randomization, endpoint]
+    - label: "Research & methods"
+      color: pink
+      keywords: [research, paper, study, registry, cohort, methods, epidemiology]
+    - label: "Public health"
+      color: violet
+      keywords: [publichealth, globalhealth, burns, trauma, injury, prevention]
+    - label: "Jobs & mentorship"
+      color: coral
+      keywords: [hiring, vacancy, fellowship, mentorship, applications, opportunity]
+    - label: "Milestones"
+      color: lime
+      keywords: [published, accepted, awarded, thank, anniversary, finally]
+  aliases:
+    publichealth: "Public Health"
+    burncare: "Burn Care"
+    ppcr: "Clinical Trials"
+
+# ---------------------------------------------------------------------------
+# The LinkedIn post text generated alongside the carousel (out/linkedin-post.txt).
+# O texto do post gerado junto com o carrossel (out/linkedin-post.txt).
+# ---------------------------------------------------------------------------
+caption:
+  # Replace the topical hashtags entirely. Omit to keep the defaults.
+  # Substitui as hashtags temáticas. Omita para manter as padrão.
+  # hashtags: [LinkedInWrapped, YearInReview, PersonalBranding]
+
+  # The two tags that identify this template: #LinkedinRewind<year>Y and
+  # #LinkedinRewindTemplateU. Set to false to leave them out.
+  # As duas tags que identificam este template. Use false para removê-las.
+  include_template_hashtags: true

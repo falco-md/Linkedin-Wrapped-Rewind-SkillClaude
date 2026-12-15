@@ -1,0 +1,38 @@
+{% extends "_layout.html.j2" %}
+
+{% block deco %}
+<div class="blob" style="width:440px;height:440px;right:-250px;bottom:-260px;background:var(--violet)"></div>
+<div class="ring" style="width:300px;height:300px;left:-130px;top:-120px;border:44px solid var(--coral)"></div>
+{% endblock %}
+
+{% block stage %}
+    <h1 class="headline" style="font-size:62px" data-fit="lines" data-fit-lines="2" data-fit-min="48">{{ t.s('readers_headline') }}</h1>
+
+    <div style="display:flex;flex-direction:column;gap:44px;margin-top:64px">
+{% for place in places %}
+      <div class="place">
+        <div class="place-top">
+          <span class="place-name" data-fit="lines" data-fit-lines="1" data-fit-min="26">{{ place.value }}</span>
+          <span class="place-pct">{{ place.percentage_text }}</span>
+        </div>
+        <div class="place-track"><div class="place-fill" style="width:{{ place.width }}%"></div></div>
+      </div>
+{% endfor %}
+    </div>
+
+{% if rest_sentence %}
+    <p class="note" style="margin-top:44px;font-size:30px;max-width:880px"
+       data-fit="lines" data-fit-lines="3" data-fit-min="24">{{ rest_sentence }}</p>
+{% endif %}
+
+{% if industries %}
+    <div style="display:flex;gap:64px;margin-top:64px">
+{% for industry in industries %}
+      <div class="cell" style="flex:1">
+        <div class="cell-value accent" data-fit data-fit-min="44">{{ industry.percentage_text }}</div>
+        <div class="cell-label" style="color:var(--muted)" data-fit="lines" data-fit-lines="3" data-fit-min="18">{{ t.s('readers_industry_lead') }} {{ industry.value }}</div>
+      </div>
+{% endfor %}
+    </div>
+{% endif %}
+{% endblock %}

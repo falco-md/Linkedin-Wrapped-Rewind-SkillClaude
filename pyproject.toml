@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "linkedin-wrapped"
+version = "0.1.0"
+description = "Turn a LinkedIn analytics export into a 10-card, Spotify-Wrapped-style carousel (PNGs + PDF)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Wilson Falco" }]
+keywords = ["linkedin", "analytics", "wrapped", "carousel", "dataviz"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: End Users/Desktop",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Graphics",
+]
+dependencies = [
+  "openpyxl>=3.1",
+  "Jinja2>=3.1",
+  "PyYAML>=6.0",
+  "playwright>=1.40",
+  "Pillow>=10.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "ruff>=0.4"]
+
+[project.scripts]
+linkedin-wrapped = "linkedin_wrapped.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/falco-md/Linkedin-Wrapped-Rewind-SkillClaude"
+Issues = "https://github.com/falco-md/Linkedin-Wrapped-Rewind-SkillClaude/issues"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+linkedin_wrapped = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore:Workbook contains no default style:UserWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]

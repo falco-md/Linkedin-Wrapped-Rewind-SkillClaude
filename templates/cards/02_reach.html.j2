@@ -1,0 +1,16 @@
+{% extends "_layout.html.j2" %}
+
+{% block deco %}
+<div class="blob" style="width:520px;height:520px;right:-260px;bottom:-260px;background:var(--lime)"></div>
+<div class="ring" style="width:300px;height:300px;top:-110px;right:-110px;border:40px solid var(--pink)"></div>
+{% endblock %}
+
+{% block stage %}
+    <h1 class="headline" data-fit="lines" data-fit-lines="3" data-fit-min="52">{{ t.s('reach_headline') }}</h1>
+    <p class="mega" style="margin-top:24px" data-fit data-fit-min="150">{{ t.num(totals.impressions) }}</p>
+    <p class="headline" style="margin-top:var(--mega-gap)">{{ t.s('reach_times') }}</p>
+    <hr class="rule" style="margin:56px 0 40px">
+    <p class="lead">{{ t.s('reach_and') }}</p>
+    <p class="mega mega-sm accent" style="margin-top:4px" data-fit data-fit-min="110">{{ t.num(totals.members_reached) }}</p>
+    <p class="lead" style="margin-top:var(--mega-gap)">{{ t.s('reach_people') }}</p>
+{% endblock %}

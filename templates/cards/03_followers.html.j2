@@ -1,0 +1,27 @@
+{% extends "_layout.html.j2" %}
+
+{% block deco %}
+<div class="ring" style="width:330px;height:330px;right:-120px;top:-120px;border:48px solid var(--violet)"></div>
+<div class="blob" style="width:420px;height:420px;right:-200px;bottom:-230px;background:var(--ink)"></div>
+{% endblock %}
+
+{% block stage %}
+    <h1 class="headline" data-fit="lines" data-fit-lines="3" data-fit-min="52">{{ t.s('followers_headline') }}</h1>
+    <p class="mega accent" style="margin-top:24px" data-fit data-fit-min="150">{{ t.signed(followers.gained) }}</p>
+    <p class="lead" style="margin-top:var(--mega-gap);font-size:56px;font-weight:800">{{ t.s('followers_unit') }}</p>
+
+    <div class="bars" style="margin-top:76px">
+      <div class="bar-col">
+        <div class="bar-value">{{ t.num(followers.start) }}</div>
+        <div class="bar" style="height:{{ bar_start_h }}px"></div>
+        <div class="bar-label">{{ t.s('followers_before') }}</div>
+      </div>
+      <div class="bar-col">
+        <div class="bar-value">{{ t.num(followers.end) }}</div>
+        <div class="bar" style="height:{{ bar_end_h }}px;background:var(--ink)"></div>
+        <div class="bar-label">{{ t.s('followers_after') }}</div>
+      </div>
+    </div>
+
+    <p class="lead" style="margin-top:56px;font-weight:800">{{ t.s('followers_growth', pct=t.pct(followers.growth_pct, 0)) }}</p>
+{% endblock %}

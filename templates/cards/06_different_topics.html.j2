@@ -1,0 +1,30 @@
+{% extends "_layout.html.j2" %}
+{% import "_macros.html.j2" as m %}
+
+{% block deco %}
+<div class="blob" style="width:400px;height:400px;left:-210px;bottom:-200px;background:var(--lime)"></div>
+<div class="ring" style="width:280px;height:280px;right:-120px;top:-120px;border:40px solid var(--coral)"></div>
+{% endblock %}
+
+{% block stage %}
+    <h1 class="headline" style="font-size:58px" data-fit="lines" data-fit-lines="2" data-fit-min="44">{{ t.s('different_headline') }}</h1>
+    <div style="display:flex;flex-direction:column;gap:76px;margin-top:64px">
+{% for item in posts %}
+      <div style="display:flex;gap:36px;align-items:flex-start">
+        {{ m.shot(item, 268, 268, (3 if loop.first else -3), item.topic) }}
+        <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:14px">
+          <div><span class="tag tag-light">{{ item.topic }}</span></div>
+          <div style="font-size:38px;font-weight:800;font-stretch:86%;line-height:1.15"
+               data-fit="lines" data-fit-lines="3" data-fit-min="26">{{ item.title }}</div>
+          <div style="font-size:44px;font-weight:900;font-stretch:70%">
+            {{ t.num(item.impressions) }} <span style="font-size:28px;font-weight:700">{{ t.s('impressions_unit') }}</span>
+          </div>
+          <div class="note" style="font-size:26px">
+            {{ t.num(item.engagements) }} {{ t.s('engagements_unit') }} &middot; {{ t.date(item.date) }}
+            {%- if item.impressions_rank %} &middot; {{ t.s('nth_most_viewed', ordinal=t.ordinal(item.impressions_rank)) }}{% endif %}
+          </div>
+        </div>
+      </div>
+{% endfor %}
+    </div>
+{% endblock %}

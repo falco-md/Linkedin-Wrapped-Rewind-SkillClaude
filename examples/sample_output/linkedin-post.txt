@@ -1,0 +1,19 @@
+My 2026 on LinkedIn, in ten cards.
+
+→ 42,813 impressions · 10,618 people reached
+→ 734 engagements (1.7%)
+→ +553 new followers — 742 → 1,295 (+75%)
+→ 26 posts (2.2 a month)
+→ Best month: November 2026 — 114 engagements (16% of the year)
+→ Most-viewed post: “A national plan for physician scientists is overdue” — 3,140 impressions
+→ Topic that landed best: Teaching & guides (3.8%)
+
+Not one of these numbers was typed by hand. They all come straight out of my LinkedIn analytics export, read by a small open-source tool I built to turn that file into a carousel.
+
+The code is MIT-licensed and runs entirely on your own machine — your export never leaves it: github.com/falco-md/Linkedin-Wrapped-Rewind-SkillClaude
+
+Make your own: clone the repo, or screenshot the last card and ask your Claude to download the linkedin-wrapped skill.
+
+Swipe through, and tell me which number surprised you most.
+
+#LinkedInWrapped #LinkedInRewind #YearInReview #LinkedInAnalytics #ContentStrategy #PersonalBranding #DataStorytelling #DataVisualization #CreatorEconomy #OpenSource #LinkedInTips #BuildInPublic #LinkedinRewind2026Y #LinkedinRewindTemplateU

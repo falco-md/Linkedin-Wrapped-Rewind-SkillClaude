@@ -1,0 +1,21 @@
+{% extends "_layout.html.j2" %}
+
+{% block deco %}
+<div class="blob" style="width:560px;height:560px;right:-150px;bottom:-170px;background:var(--violet)"></div>
+<div class="ring" style="width:300px;height:300px;top:-110px;right:-110px;border:44px solid var(--lime)"></div>
+{% endblock %}
+
+{% block stage %}
+    <p class="kicker">{{ author }}</p>
+    <h1 class="headline" style="font-size:52px;letter-spacing:.02em;text-transform:uppercase;max-width:700px"
+        data-fit="lines" data-fit-lines="2" data-fit-min="40">{{ t.s('cover_kicker') }}</h1>
+    <p class="mega accent" style="margin-top:28px" data-fit data-fit-min="140">{{ t.s('cover_word') }}</p>
+    <p class="mega mega-md outline" data-fit data-fit-min="110">{{ period.year }}</p>
+    <hr class="rule" style="margin:52px 0 36px">
+    <p class="lead">{{ t.period(period.start, period.end) }}</p>
+    <p class="note" style="margin-top:22px;font-size:32px;font-weight:700;color:var(--accent)">{{ t.s('cover_swipe') }}</p>
+{% if avatar_src %}
+    <img class="avatar-xl" src="{{ avatar_src }}" alt=""
+         style="position:absolute;right:0;bottom:-10px">
+{% endif %}
+{% endblock %}

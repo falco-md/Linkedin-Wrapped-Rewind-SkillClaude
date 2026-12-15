@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1112" width="1000" height="1112" role="img" aria-label="Como executar">
+<defs><marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0E0E12"/></marker></defs>
+<rect width="1000" height="1112" fill="#F4F1EA"/>
+<circle cx="960" cy="46" r="92" fill="#C6F432"/>
+<circle cx="976" cy="1094" r="74" fill="#6FD3FF"/>
+<text x="60" y="74" font-family="Archivo, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="44" font-weight="800" fill="#0E0E12" text-anchor="start" xml:space="preserve">Como executar</text>
+<rect x="60" y="112" width="880" height="118" rx="14" fill="#FFFFFF" stroke="#0E0E12" stroke-width="4"/>
+<circle cx="104" cy="150" r="22" fill="#0E0E12"/><text x="104" y="158" font-family="Archivo, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="800" fill="#C6F432" text-anchor="middle" xml:space="preserve">1</text>
+<text x="146" y="146" font-family="Archivo, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#0E0E12" text-anchor="start" xml:space="preserve">LinkedIn → Análises → Conteúdo</text>
+<text x="146" y="180" font-family="Archivo, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" font-weight="500" fill="#0E0E12" text-anchor="start" xml:space="preserve">Exporte os últimos 365 dias</text>
+<text x="146" y="212" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="20" font-weight="500" fill="#5B2BFF" text-anchor="start" xml:space="preserve">AggregateAnalytics_*.xlsx</text>
+<line x1="500" y1="230" x2="500" y2="254" stroke="#0E0E12" stroke-width="4" marker-end="url(#tip)"/>
+<rect x="60" y="266" width="880" height="104" rx="14" fill="#FFFFFF" stroke="#0E0E12" stroke-width="4"/>
+<circle cx="104" cy="304" r="22" fill="#0E0E12"/><text x="104" y="312" font-family="Archivo, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="800" fill="#C6F432" text-anchor="middle" xml:space="preserve">2</text>
+<text x="146" y="300" font-family="Archivo, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#0E0E12" text-anchor="start" xml:space="preserve">Coloque o arquivo em</text>
+<text x="146" y="334" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="22" font-weight="500" fill="#5B2BFF" text-anchor="start" xml:space="preserve">private/  (nunca vai para o Git)</text>
+<path d="M 500 370 L 500 404 L 280 404 L 280 424" fill="none" stroke="#0E0E12" stroke-width="4" marker-end="url(#tip)"/>
+<path d="M 500 370 L 500 404 L 720 404 L 720 424" fill="none" stroke="#0E0E12" stroke-width="4" marker-end="url(#tip)"/>
+<rect x="432" y="386" width="136" height="32" fill="#F4F1EA"/>
+<text x="500" y="410" font-family="Archivo, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#0E0E12" text-anchor="middle" xml:space="preserve">escolha um</text>
+<rect x="60" y="436" width="420" height="206" rx="14" fill="#C6F432" stroke="#0E0E12" stroke-width="4"/>
+<text x="88" y="480" font-family="Archivo, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="25" font-weight="800" fill="#0E0E12" text-anchor="start" xml:space="preserve">A · Terminal</text>
+<text x="88" y="522" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="17" font-weight="500" fill="#0E0E12" text-anchor="start" xml:space="preserve">pip install -e .</text>
+<text x="88" y="552" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="17" font-weight="500" fill="#0E0E12" text-anchor="start" xml:space="preserve">playwright install chromium</text>
+<text x="88" y="582" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="17" font-weight="500" fill="#0E0E12" text-anchor="start" xml:space="preserve">linkedin-wrapped build \</text>
+<text x="88" y="612" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="17" font-weight="500" fill="#0E0E12" text-anchor="start" xml:space="preserve">  --input private/ --lang pt</text>
+<rect x="520" y="436" width="420" height="206" rx="14" fill="#5B2BFF" stroke="#0E0E12" stroke-width="4"/>
+<text x="548" y="480" font-family="Archivo, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="25" font-weight="800" fill="#FFFFFF" text-anchor="start" xml:space="preserve">B · Claude</text>
+<text x="548" y="522" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="start" xml:space="preserve">Copie skills/linkedin-wrapped/</text>
+<text x="548" y="552" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="start" xml:space="preserve">para .claude/skills/</text>
+<text x="548" y="582" font-family="Archivo, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="start" xml:space="preserve"></text>
+<text x="548" y="612" font-family="Archivo, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#C6F432" text-anchor="start" xml:space="preserve">“Make my LinkedIn Wrapped.”</text>
+<path d="M 270 642 L 270 678 L 730 678 L 730 642" fill="none" stroke="#0E0E12" stroke-width="4"/>
+<line x1="500" y1="678" x2="500" y2="716" stroke="#0E0E12" stroke-width="4" marker-end="url(#tip)"/>
+<rect x="60" y="728" width="880" height="148" rx="14" fill="#FFFFFF" stroke="#0E0E12" stroke-width="4"/>
+<circle cx="104" cy="768" r="22" fill="#0E0E12"/><text x="104" y="776" font-family="Archivo, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="800" fill="#C6F432" text-anchor="middle" xml:space="preserve">3</text>
+<text x="146" y="774" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="21" font-weight="600" fill="#0E0E12" text-anchor="start" xml:space="preserve">out/cards/01.png … 10.png</text>
+<text x="146" y="810" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="21" font-weight="600" fill="#5B2BFF" text-anchor="start" xml:space="preserve">out/linkedin-wrapped.pdf</text>
+<text x="146" y="846" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="21" font-weight="600" fill="#0E0E12" text-anchor="start" xml:space="preserve">out/metrics.json</text>
+<line x1="500" y1="876" x2="500" y2="912" stroke="#0E0E12" stroke-width="4" marker-end="url(#tip)"/>
+<rect x="60" y="924" width="880" height="104" rx="14" fill="#FF5A36" stroke="#0E0E12" stroke-width="4"/>
+<circle cx="104" cy="962" r="22" fill="#0E0E12"/><text x="104" y="970" font-family="Archivo, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="800" fill="#C6F432" text-anchor="middle" xml:space="preserve">4</text>
+<text x="146" y="960" font-family="Archivo, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="25" font-weight="800" fill="#0E0E12" text-anchor="start" xml:space="preserve">Publique o PDF no LinkedIn</text>
+<text x="146" y="994" font-family="Archivo, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="600" fill="#0E0E12" text-anchor="start" xml:space="preserve">como documento → carrossel</text>
+<text x="60" y="1092" font-family="Archivo, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#0E0E12" text-anchor="start" xml:space="preserve">Tudo roda na sua máquina. O export nunca sai dela.</text>
+</svg>

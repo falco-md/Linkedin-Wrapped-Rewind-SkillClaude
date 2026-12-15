@@ -1,0 +1,33 @@
+{% extends "_layout.html.j2" %}
+{% import "_macros.html.j2" as m %}
+
+{% block deco %}
+<div class="blob" style="width:420px;height:420px;right:-230px;bottom:-250px;background:var(--lime)"></div>
+<div class="ring" style="width:300px;height:300px;right:-120px;top:-120px;border:42px solid var(--sky)"></div>
+{% endblock %}
+
+{% block stage %}
+    <h1 class="headline" style="font-size:56px" data-fit="lines" data-fit-lines="2" data-fit-min="44">{{ t.s('summary_headline') }}</h1>
+
+    <div class="grid" style="margin-top:68px">
+      {{ m.stat(t.num(totals.impressions), t.s('summary_impressions')) }}
+      {{ m.stat(t.num(totals.members_reached), t.s('summary_reached')) }}
+      {{ m.stat(t.signed(followers.gained), t.s('summary_followers')) }}
+      {{ m.stat(t.num(totals.posts), t.s('summary_posts')) }}
+      {{ m.stat_text(top_month_label, t.s('summary_top_month')) }}
+      {{ m.stat_text(top_topic_label, t.s('summary_top_topic')) }}
+    </div>
+
+{% if most_viewed %}
+    <div style="margin-top:72px;border-top:4px solid rgba(255,255,255,.32);padding-top:32px">
+      <div class="cell-label" style="color:var(--muted)">{{ t.s('summary_most_viewed') }}</div>
+      <div style="font-size:40px;font-weight:800;font-stretch:86%;line-height:1.2;margin-top:12px;max-width:900px"
+           data-fit="lines" data-fit-lines="2" data-fit-min="26">
+        {{ most_viewed.title }} &middot; <span class="accent">{{ t.num(most_viewed.impressions) }}</span>
+      </div>
+    </div>
+{% endif %}
+
+    <p class="lead" style="margin-top:56px;font-weight:700;max-width:800px"
+       data-fit="lines" data-fit-lines="3" data-fit-min="32">{{ t.s('summary_closing', year=period.next_year) }}</p>
+{% endblock %}

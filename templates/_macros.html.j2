@@ -1,0 +1,41 @@
+{# Reusable fragments shared by the post cards. #}
+
+{% macro shot(post, width, height, rotate=0, label='') -%}
+{% if post and post.image_src %}
+<img class="shot" src="{{ post.image_src }}" alt=""
+     style="width:{{ width }}px;height:{{ height }}px;transform:rotate({{ rotate }}deg)">
+{% else %}
+<div class="shot placeholder"
+     style="width:{{ width }}px;height:{{ height }}px;transform:rotate({{ rotate }}deg)">{{ label or (post.topic if post else '') }}</div>
+{% endif %}
+{%- endmacro %}
+
+{% macro preview(post, author, t, avatar_src=None) -%}
+<div class="preview">
+  <div class="preview-head">
+    {% if avatar_src %}<img class="preview-avatar" src="{{ avatar_src }}" alt="">
+    {% else %}<div class="preview-avatar"></div>{% endif %}
+    <div>
+      <div class="preview-name">{{ author }}</div>
+      <div class="preview-meta">{{ t.date(post.date) }}</div>
+    </div>
+  </div>
+  <div class="preview-title">{{ post.title }}</div>
+  {% if post.excerpt %}<div class="preview-body">{{ post.excerpt }}</div>
+  {% elif post.hashtags %}<div class="preview-body">{{ post.hashtags | join(' ') }}</div>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro stat(value, label) -%}
+<div class="cell">
+  <div class="cell-value" data-fit data-fit-min="40">{{ value }}</div>
+  <div class="cell-label">{{ label }}</div>
+</div>
+{%- endmacro %}
+
+{% macro stat_text(value, label) -%}
+<div class="cell">
+  <div class="cell-value-text" data-fit="lines" data-fit-lines="2" data-fit-min="26">{{ value }}</div>
+  <div class="cell-label">{{ label }}</div>
+</div>
+{%- endmacro %}

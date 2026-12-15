@@ -1,0 +1,38 @@
+# ---------------------------------------------------------------------------
+# Privacy first: your LinkedIn export never belongs in Git.
+# ---------------------------------------------------------------------------
+private/*
+!private/.gitkeep
+!private/README.txt
+out/
+.env
+.env.*
+!.env.example
+
+# LinkedIn analytics exports (any location), except the synthetic test fixture
+*.xlsx
+*.xls
+*.csv
+!tests/fixtures/*.xlsx
+!tests/fixtures/*.csv
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

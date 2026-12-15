@@ -1,0 +1,9 @@
+# Config used to produce examples/sample_output/ from the SYNTHETIC fixture.
+# Reproduce it with:
+#   linkedin-wrapped build --input tests/fixtures/synthetic_export.xlsx \
+#       --out examples/sample_output --config examples/demo-config.yaml
+#
+# "Sam Rivera, MD" is an invented person. No real account's data is in this repo.
+author_name: "Sam Rivera, MD"
+lang: en
+repo_url: "github.com/falco-md/Linkedin-Wrapped-Rewind-SkillClaude"

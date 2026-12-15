@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<title>{{ t.s('brand') }} {{ '%02d'|format(index) }}</title>
+<link rel="stylesheet" href="cards.css">
+</head>
+<body>
+<div class="card theme-{{ theme }}" id="card">
+  <div class="deco" aria-hidden="true">{% block deco %}{% endblock %}</div>
+  <header class="topbar">
+    <span class="brand">{{ t.s('brand') }}</span>
+    <span class="counter">{{ t.s('counter', index=index, total=total) }}</span>
+  </header>
+  <main class="stage">
+{% block stage %}{% endblock %}
+  </main>
+  <footer class="footer">{% block footer %}{{ footer }}{% endblock %}</footer>
+</div>
+<script>
+/* Shrink-to-fit so a long title or a six-digit number can never be clipped.
+   Reports anything still overflowing at its minimum size, which the renderer
+   turns into a build warning. */
+(function () {
+  var report = [];
+
+  function fitWidth(el, min) {
+    var size = parseFloat(getComputedStyle(el).fontSize);
+    var guard = 0;
+    while (el.scrollWidth > el.clientWidth + 1 && size > min && guard++ < 400) {
+      size = Math.max(min, size - Math.max(1, size * 0.015));
+      el.style.fontSize = size + 'px';
+    }
+    if (el.scrollWidth > el.clientWidth + 1) {
+      report.push({ text: el.textContent.trim().slice(0, 60), reason: 'width', size: size });
+    }
+  }
+
+  function fitLines(el, maxLines, min) {
+    var size = parseFloat(getComputedStyle(el).fontSize);
+    var guard = 0;
+    function lines() {
+      var lh = parseFloat(getComputedStyle(el).lineHeight);
+      if (!lh || isNaN(lh)) { lh = size * 1.2; }
+      return Math.round(el.scrollHeight / lh);
+    }
+    while (lines() > maxLines && size > min && guard++ < 400) {
+      size = Math.max(min, size - Math.max(1, size * 0.02));
+      el.style.fontSize = size + 'px';
+    }
+    if (lines() > maxLines) {
+      report.push({ text: el.textContent.trim().slice(0, 60), reason: 'lines', size: size });
+    }
+  }
+
+  document.querySelectorAll('[data-fit]').forEach(function (el) {
+    var min = parseFloat(el.dataset.fitMin || '24');
+    if (el.dataset.fit === 'lines') {
+      fitLines(el, parseInt(el.dataset.fitLines || '3', 10), min);
+    } else {
+      fitWidth(el, min);
+    }
+  });
+
+  /* The word cloud is sized as a whole: shrink every term together until the
+     block fits the height the card gives it. */
+  var cloud = document.querySelector('.cloud[data-fit-block]');
+  if (cloud) {
+    var terms = Array.prototype.slice.call(cloud.querySelectorAll('.cloud-term'));
+    var tries = 0;
+    while ((cloud.scrollHeight > cloud.clientHeight + 1) && tries++ < 60) {
+      terms.forEach(function (term) {
+        term.style.fontSize = (parseFloat(getComputedStyle(term).fontSize) * 0.95) + 'px';
+      });
+    }
+    if (cloud.scrollHeight > cloud.clientHeight + 1) {
+      report.push({ text: 'topic cloud', reason: 'cloud-overflow' });
+    }
+  }
+
+  /* Anything spilling past the frame after fitting is a layout bug, not a
+     typography one - surface it rather than silently cropping. */
+  var card = document.getElementById('card');
+  var box = card.getBoundingClientRect();
+  card.querySelectorAll('.stage *, .topbar *, .footer *').forEach(function (el) {
+    if (el.closest('.deco')) { return; }
+    var r = el.getBoundingClientRect();
+    if (!r.width && !r.height) { return; }
+    if (r.right > box.right + 1 || r.bottom > box.bottom + 1 || r.left < box.left - 1 || r.top < box.top - 1) {
+      report.push({ text: (el.textContent || el.tagName).trim().slice(0, 60), reason: 'outside-frame' });
+    }
+  });
+
+  window.__fitReport = report;
+  window.__fitted = true;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{% extends "_layout.html.j2" %}
+
+{% block deco %}
+<div class="ring" style="width:360px;height:360px;right:-160px;top:-150px;border:48px solid var(--pink)"></div>
+<div class="blob" style="width:360px;height:360px;right:-190px;bottom:-200px;background:var(--sky)"></div>
+{% endblock %}
+
+{% block stage %}
+    <h1 class="headline" style="font-size:72px">{{ t.s('topics_headline') }}</h1>
+    <div class="cloud" data-fit-block style="margin:56px auto 0;height:760px;overflow:hidden;align-content:center">
+{% for term in cloud %}
+      <span class="cloud-term" style="font-size:{{ term.size }}px;color:{{ term.color }}">{{ term.term }}</span>
+{% endfor %}
+    </div>
+    <p class="note" style="margin-top:64px;max-width:820px">{{ t.s('topics_note', posts=totals.posts) }}</p>
+{% endblock %}
