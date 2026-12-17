@@ -9,6 +9,7 @@ This is a sanity check, not a substitute for looking at the PNGs.
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from pathlib import Path
 
@@ -42,8 +43,11 @@ def main() -> int:
 
     pdf = out / "linkedin-wrapped.pdf"
     if pdf.is_file():
-        pages = pdf.read_bytes().count(b"/Type /Page")
-        print(f"ok  {pdf.name}  ~{pages} pages")
+        # "/Type /Pages" is the page tree, not a page: count only "/Type /Page".
+        pages = len(re.findall(rb"/Type\s*/Page(?![A-Za-z])", pdf.read_bytes()))
+        ok = pages == len(cards)
+        print(f"{'ok ' if ok else 'BAD'} {pdf.name}  {pages} pages for {len(cards)} cards")
+        problems += 0 if ok else 1
     else:
         print(f"BAD {pdf.name} missing")
         problems += 1

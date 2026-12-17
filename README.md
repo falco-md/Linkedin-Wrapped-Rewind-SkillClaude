@@ -115,6 +115,9 @@ caption:
   include_template_hashtags: true
 ```
 
+The caption credits the tool to its author and counts only the cards you left
+on, so it never says "ten cards" over an eight-card carousel.
+
 ### Using it with Claude
 
 This repo ships a Claude Skill, so you can skip the CLI entirely.
@@ -129,8 +132,17 @@ Then put the `.xlsx` in the folder and say:
 
 > Make my LinkedIn Wrapped.
 
-**claude.ai** — zip `skills/linkedin-wrapped/` and upload it under Skills, if
-your plan or organization allows custom skills.
+**claude.ai** — build the self-contained zip and upload it under Skills, if
+your plan or organization allows custom skills:
+
+```bash
+python scripts/package_skill.py
+```
+
+That writes `dist/linkedin-wrapped.zip`, with the code, templates and fonts
+inside. (Zipping `skills/linkedin-wrapped/` alone is not enough: that folder
+holds only the instructions and thin wrappers.) If the code is missing, the
+skill tells Claude to install it itself.
 
 The skill parses the export, shows you a five-line summary, **proposes a topic
 for every post and asks you to confirm it**, asks which language you want, then
@@ -176,7 +188,9 @@ hashtag-only slug (`publichealth-burncare`) comes back as
 `#publichealth #burncare`. Override whatever reads badly.
 
 **Topics** are keyword rules you can replace wholesale under `topics.rules`. A
-hashtag match counts double; the highest-scoring rule wins.
+hashtag match counts double; the highest-scoring rule wins. The built-in rules
+match English and Portuguese posts, and their labels are translated on the
+cards when `lang: pt`.
 
 ### Optional: real post text and images
 
@@ -321,6 +335,9 @@ caption:
   include_template_hashtags: true
 ```
 
+A legenda credita a ferramenta ao autor e conta só os cards que ficaram
+ligados, então nunca diz "dez cards" num carrossel de oito.
+
 ### Usando com o Claude
 
 O repositório traz uma Claude Skill, então dá para pular o terminal.
@@ -335,8 +352,17 @@ Depois coloque o `.xlsx` na pasta e peça:
 
 > Make my LinkedIn Wrapped.
 
-**claude.ai** — compacte `skills/linkedin-wrapped/` em .zip e envie em Skills,
-se o seu plano ou organização permitir skills personalizadas.
+**claude.ai** — gere o zip autossuficiente e envie em Skills, se o seu plano
+ou organização permitir skills personalizadas:
+
+```bash
+python scripts/package_skill.py
+```
+
+Isso grava `dist/linkedin-wrapped.zip`, já com código, templates e fontes.
+(Compactar só `skills/linkedin-wrapped/` não basta: essa pasta tem apenas as
+instruções e os wrappers.) Se o código faltar, a skill manda o Claude instalar
+sozinho.
 
 A skill lê o export, mostra um resumo de cinco linhas, **propõe um tema para
 cada post e pede sua confirmação**, pergunta o idioma, e só então renderiza e
@@ -382,7 +408,9 @@ pontuação se perde e um slug só de hashtags (`publichealth-burncare`) vira
 `#publichealth #burncare`. Sobrescreva o que ficar ruim.
 
 **Temas** são regras de palavra-chave que você pode substituir por completo em
-`topics.rules`. Hashtag vale o dobro; a regra com maior pontuação vence.
+`topics.rules`. Hashtag vale o dobro; a regra com maior pontuação vence. As
+regras padrão reconhecem posts em inglês e em português, e os nomes dos temas
+saem traduzidos nos cards com `lang: pt`.
 
 ### Opcional: texto e imagens reais dos posts
 

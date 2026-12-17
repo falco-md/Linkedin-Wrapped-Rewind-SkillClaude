@@ -16,8 +16,28 @@ for "formatting help" — unless the user explicitly asks you to.
 
 The scripts in `scripts/` work whether or not the package is installed. If
 `linkedin-wrapped` is on PATH, use it directly; otherwise run the scripts with
-`python`. If neither works, the repo is missing — tell the user to clone
-`github.com/falco-md/Linkedin-Wrapped-Rewind-SkillClaude` and run `pip install -e .`.
+`python`. They find the code in this order: an installed package,
+`$LINKEDIN_WRAPPED_HOME`, the `project/` folder bundled next to `scripts/` (in
+the zip built by `scripts/package_skill.py`), then the repo around them.
+
+Set things up yourself; do not hand these steps to the user, who often has no
+terminal (on claude.ai, for one):
+
+1. **Python packages.** If an import fails, install them:
+   `pip install openpyxl defusedxml Jinja2 PyYAML playwright Pillow`
+   (add `--break-system-packages` if pip refuses). If `project/` is bundled,
+   `pip install -e <skill>/project` does the same and also puts
+   `linkedin-wrapped` on PATH.
+2. **The code.** If the scripts print `Could not find the linkedin_wrapped
+   package` and nothing is bundled, clone it yourself:
+   `git clone --depth 1 https://github.com/falco-md/Linkedin-Wrapped-Rewind-SkillClaude`
+   and set `LINKEDIN_WRAPPED_HOME` to that folder. Only if you cannot reach
+   GitHub, tell the user what is missing.
+3. **Chromium.** `playwright install chromium`. If that download is blocked,
+   carry on: the renderer falls back to a Chrome or Chromium already on the
+   machine, or one named in `LINKEDIN_WRAPPED_CHROMIUM`.
+   `linkedin-wrapped doctor` (or `python -m linkedin_wrapped.cli doctor`)
+   confirms all of this.
 
 ## 1. Locate the export and show a summary
 
@@ -84,8 +104,10 @@ overflows its own box, but not everything:
 - a decoration disc sitting behind text it makes unreadable;
 - a placeholder frame where the user expected a real image.
 
-`python scripts/check_cards.py --out out/` re-reports the fitter's warnings and
-confirms all ten PNGs are exactly 1080×1350. Fix what you find — usually a
+`python scripts/check_cards.py --out out/` confirms every PNG is exactly
+1080×1350 and that the PDF has one page per card. The build itself prints the
+fitter's warnings, including text sitting behind an image frame
+(`behind-image`); re-read them before you look. Fix what you find — usually a
 shorter title in `config.yaml`, or a card switched off — then re-render. Do not
 hand over cards you have not looked at.
 

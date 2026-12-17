@@ -159,6 +159,20 @@ _STRINGS: dict[str, dict[str, str]] = {
 
 _ORDINALS_PT = {1: "1º", 2: "2º", 3: "3º", 4: "4º", 5: "5º"}
 
+#: Portuguese names for the built-in topic labels. Labels a user writes in
+#: config.yaml (post_topics, topics.rules) are shown exactly as written.
+_TOPIC_LABELS_PT = {
+    "Jobs & mentorship": "Vagas & mentoria",
+    "Milestones": "Conquistas",
+    "Trials & protocols": "Ensaios & protocolos",
+    "Research & methods": "Pesquisa & métodos",
+    "Data & visuals": "Dados & visualização",
+    "Public health": "Saúde pública",
+    "Teaching & guides": "Ensino & guias",
+    "Personal & reflection": "Pessoal & reflexões",
+    "Other": "Outros",
+}
+
 
 class I18n:
     """Formatter + string table for one language."""
@@ -176,6 +190,13 @@ class I18n:
         if template is None:
             raise KeyError(f"Unknown string {key!r} for language {self.lang!r}.")
         return template.format(**kwargs) if kwargs else template
+
+    def topic(self, label: Any) -> str:
+        """Display name of a topic label in this language."""
+        text = str(label or "")
+        if self.lang == "pt":
+            return _TOPIC_LABELS_PT.get(text, text)
+        return text
 
     # -- numbers ---------------------------------------------------------- #
     def num(self, value: Any, decimals: int = 0) -> str:

@@ -21,6 +21,7 @@ __all__ = [
     "classify",
     "build_topic_cloud",
     "summarize_topics",
+    "top_topic",
     "rules_from_config",
 ]
 
@@ -114,6 +115,66 @@ DEFAULT_TOPIC_RULES: tuple[TopicRule, ...] = (
     ),
 )
 
+#: Portuguese keywords for the same rules. LinkedIn slugs drop accents
+#: ("saude-publica"), while titles typed in config.yaml keep them, so both
+#: spellings are listed where they differ.
+_PT_KEYWORDS: dict[str, tuple[str, ...]] = {
+    "Jobs & mentorship": (
+        "vaga", "vagas", "emprego", "oportunidade", "oportunidades", "contratando",
+        "contratacao", "contratação", "estagio", "estágio", "bolsa", "bolsas", "bolsista",
+        "mentoria", "mentora", "carreira", "inscricoes", "inscrições", "selecao",
+        "seleção", "residencia", "residência",
+    ),
+    "Milestones": (
+        "publicado", "publicada", "publicamos", "aceito", "aceita", "aprovado",
+        "aprovada", "premio", "prêmio", "premiado", "premiada", "premiacao",
+        "premiação", "conquista", "conquistas", "obrigado", "obrigada", "gratidao",
+        "gratidão", "seguidores", "lancamento", "lançamento", "lancamos", "lançamos",
+        "finalmente", "orgulho", "formatura",
+    ),
+    "Trials & protocols": (
+        "ensaio", "ensaios", "ensaioclinico", "ensaiosclinicos", "randomizado",
+        "randomizacao", "randomização", "protocolo", "protocolos", "desfecho",
+        "desfechos", "cegamento", "recrutamento",
+    ),
+    "Research & methods": (
+        "pesquisa", "pesquisas", "artigo", "artigos", "estudo", "estudos",
+        "publicacao", "publicação", "revista", "revisao", "revisão",
+        "revisaosistematica", "metanalise", "metanálise", "epidemiologia",
+        "bioestatistica", "bioestatística", "estatistica", "estatística",
+        "metodologia", "metodos", "métodos", "ciencia", "ciência", "coorte",
+        "registro", "evidencia", "evidência", "cientifica", "científica",
+    ),
+    "Data & visuals": (
+        "dados", "analise", "análise", "visualizacao", "visualização", "grafico",
+        "gráfico", "graficos", "gráficos", "mapa", "mapas", "mapeamento", "mapeando",
+        "tabela", "tabelas", "codigo", "código", "painel",
+    ),
+    "Public health": (
+        "saudepublica", "saude", "saúde", "publica", "pública", "sus", "prevencao",
+        "prevenção", "politica", "política", "queimadura", "queimaduras", "lesao",
+        "lesão", "triagem", "internacao", "internação", "internacoes", "internações",
+        "hospitais", "acesso", "nacional", "estado",
+    ),
+    "Teaching & guides": (
+        "guia", "guias", "dica", "dicas", "aprender", "aprendizado", "ensino",
+        "ensinar", "aula", "aulas", "curso", "cursos", "minicurso", "perguntas",
+        "iniciantes", "passo",
+    ),
+    "Personal & reflection": (
+        # No "eu"/"meu"/"minha": far too common in Portuguese posts to signal
+        # a reflection, and they would pull every first-person post here.
+        "reflexao", "reflexão", "reflexoes", "reflexões", "aprendi", "licoes",
+        "lições", "jornada", "historia", "história", "rejeicoes", "rejeições",
+        "mudou", "desabafo",
+    ),
+}
+
+DEFAULT_TOPIC_RULES = tuple(
+    TopicRule(rule.label, rule.keywords + _PT_KEYWORDS.get(rule.label, ()), rule.color)
+    for rule in DEFAULT_TOPIC_RULES
+)
+
 #: Hashtag compounds that should read as words in the cloud.
 DEFAULT_TERM_ALIASES: dict[str, str] = {
     "publichealth": "Public Health",
@@ -190,6 +251,16 @@ CLOUD_STOPWORDS = frozenset(
     however therefore whether either neither both each any all some none nor yet own
     half quarter third last least best worst good better bad great big small long short
     full empty start started starting end ended ending begin began beginning""".split()
+    # Portuguese, with and without accents (slugs drop them).
+    + """de da do das dos um uma uns umas em no na nos nas para pra por pelo pela pelos
+    pelas com sem que se sua seu suas seus meu minha meus minhas nosso nossa nossos
+    nossas foi ser ter tem como mais menos muito muita muitos muitas sobre entre ate até
+    ao aos as os quando onde porque tambem também ainda isso isto esse essa esses essas
+    este esta estes estas aquele aquela nao não sim mas ele ela eles elas voce você
+    voces vocês nos nós hoje ano anos dia dias mes mês meses vez vezes coisa coisas
+    esta está estao estão estou era sao são vai vou fazer feito pode podem tudo todo
+    toda todos todas cada outro outra outros outras primeiro primeira novo nova qual
+    quais quem aqui agora depois antes sempre nunca""".split()
 )
 
 
@@ -387,3 +458,15 @@ def summarize_topics(posts: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
     ]
     summary.sort(key=lambda row: (row["engagement_rate"] or -1, row["posts"]), reverse=True)
     return summary
+
+
+def top_topic(topics: list[dict[str, Any]] | None) -> dict[str, Any] | None:
+    """The topic to call "best", shared by card 09 and the caption.
+
+    ``topics`` is already sorted by engagement rate. A topic with a single post
+    can top that list on one lucky post, so prefer topics with at least two;
+    fall back to the full list only when no topic repeats.
+    """
+    topics = topics or []
+    repeated = [topic for topic in topics if (topic.get("posts") or 0) >= 2]
+    return (repeated or topics or [None])[0]

@@ -257,3 +257,44 @@ def test_custom_topic_rules_replace_the_defaults(export):
     )
     labels = {topic["label"] for topic in payload["topics"]}
     assert labels <= {"Everything", "Other"}
+
+
+# --- Portuguese posts ---------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("title", "expected"),
+    [
+        ("Mapeando internacoes por queimaduras em todo o estado", "Public health"),
+        ("Nosso artigo foi publicado hoje", "Milestones"),
+        ("Estamos contratando bolsista de pesquisa", "Jobs & mentorship"),
+        ("Cinco gráficos que explicam nossos dados", "Data & visuals"),
+        ("#ensaiosclinicos #randomizacao #protocolo", "Trials & protocols"),
+    ],
+)
+def test_portuguese_slugs_are_classified(title, expected):
+    from linkedin_wrapped.topics import classify
+
+    hashtags = [word for word in title.split() if word.startswith("#")]
+    assert classify(title, hashtags)[0] == expected
+
+
+def test_portuguese_stopwords_stay_out_of_the_cloud():
+    from linkedin_wrapped.topics import build_topic_cloud
+
+    posts = [
+        {"title": "O que aprendi com uma revisão para a revista", "hashtags": [], "impressions": 10},
+        {"title": "Por que os dados de queimaduras são do SUS", "hashtags": [], "impressions": 10},
+    ]
+    terms = {entry["term"].lower() for entry in build_topic_cloud(posts)}
+    assert not terms & {"que", "uma", "para", "por", "dos", "são", "sao"}
+
+
+def test_built_in_topic_labels_are_translated_for_portuguese_cards():
+    from linkedin_wrapped.i18n import I18n
+
+    t = I18n("pt")
+    assert t.topic("Milestones") == "Conquistas"
+    assert t.topic("Other") == "Outros"
+    assert t.topic("Ensaios clínicos") == "Ensaios clínicos"  # user labels untouched
+    assert I18n("en").topic("Milestones") == "Milestones"

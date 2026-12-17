@@ -16,8 +16,9 @@ from typing import Any
 
 from jinja2 import ChoiceLoader, Environment, FileSystemLoader, StrictUndefined
 
-from .config import enabled_cards, project_root, resolve_path
+from .config import enabled_cards, https_url, project_root, resolve_path
 from .i18n import I18n
+from .topics import top_topic
 
 __all__ = ["render_cards", "CARD_SPECS", "CardSpec", "RenderResult"]
 
@@ -180,12 +181,9 @@ def _rest_sentence(locations: list[dict[str, Any]], t: I18n) -> str:
     return t.s("readers_plus", items=_join(parts, conjunction))
 
 
-def _top_topic(metrics: dict[str, Any]) -> str:
-    topics = metrics.get("topics") or []
-    if not topics:
-        return "—"
-    repeated = [topic for topic in topics if topic["posts"] >= 2]
-    return (repeated or topics)[0]["label"]
+def _top_topic(metrics: dict[str, Any], t: I18n) -> str:
+    best = top_topic(metrics.get("topics"))
+    return t.topic(best["label"]) if best else "—"
 
 
 def _context_for(
@@ -226,7 +224,7 @@ def _context_for(
                 if metrics.get("best_month")
                 else "—"
             ),
-            "top_topic_label": _top_topic(metrics),
+            "top_topic_label": _top_topic(metrics, t),
         },
         "make_your_own": lambda: {},
     }
@@ -361,7 +359,7 @@ def render_cards(
         "lang": t.lang,
         "author": author,
         "footer": config.get("footer") or author,
-        "repo_url": config.get("repo_url") or "github.com/falco-md/Linkedin-Wrapped-Rewind-SkillClaude",
+        "repo_url": https_url(config.get("repo_url")),
         "avatar_src": avatar_src,
         "metrics": metrics,
         "period": metrics["period"],

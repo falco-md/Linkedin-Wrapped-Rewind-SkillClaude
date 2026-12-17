@@ -91,6 +91,38 @@
     }
   });
 
+  /* Text hidden behind an image frame is still "inside" its own box, so the
+     checks above miss it. Compare each rendered line of text against every
+     frame on the card. */
+  var frames = Array.prototype.slice.call(card.querySelectorAll('.stage .shot'))
+    .map(function (el) { return el.getBoundingClientRect(); });
+  if (frames.length) {
+    var walker = document.createTreeWalker(
+      card.querySelector('.stage'), NodeFilter.SHOW_TEXT, null
+    );
+    var seen = [];
+    var node;
+    while ((node = walker.nextNode())) {
+      if (!node.textContent.trim()) { continue; }
+      var owner = node.parentElement;
+      if (!owner || owner.closest('.shot') || seen.indexOf(owner) !== -1) { continue; }
+      var range = document.createRange();
+      range.selectNodeContents(node);
+      var lines = Array.prototype.slice.call(range.getClientRects());
+      var hit = lines.some(function (line) {
+        return frames.some(function (f) {
+          var dx = Math.min(line.right, f.right) - Math.max(line.left, f.left);
+          var dy = Math.min(line.bottom, f.bottom) - Math.max(line.top, f.top);
+          return dx > 2 && dy > 2;
+        });
+      });
+      if (hit) {
+        seen.push(owner);
+        report.push({ text: owner.textContent.trim().slice(0, 60), reason: 'behind-image' });
+      }
+    }
+  }
+
   window.__fitReport = report;
   window.__fitted = true;
 })();
