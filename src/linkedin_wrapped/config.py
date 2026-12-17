@@ -14,13 +14,15 @@ from typing import Any
 
 import yaml
 
-__all__ = ["load_config", "DEFAULTS", "project_root", "resolve_path"]
+__all__ = ["load_config", "DEFAULTS", "DEFAULT_REPO_URL", "project_root", "resolve_path", "https_url"]
+
+DEFAULT_REPO_URL = "https://github.com/falco-md/Linkedin-Wrapped-Rewind-SkillClaude"
 
 DEFAULTS: dict[str, Any] = {
     "author_name": "",
     "footer": "",
     "lang": "en",
-    "repo_url": "github.com/falco-md/Linkedin-Wrapped-Rewind-SkillClaude",
+    "repo_url": DEFAULT_REPO_URL,
     "profile_photo": None,
     "cards": {},
     "post_titles": {},
@@ -44,6 +46,20 @@ CARD_IDS = (
     "summary",
     "make_your_own",
 )
+
+
+def https_url(url: str | None) -> str:
+    """Return ``url`` with an ``https://`` scheme.
+
+    ``git clone github.com/owner/repo`` is read by git as a local path and
+    fails, so anything printed as a clone command needs the scheme.
+    """
+    value = (url or DEFAULT_REPO_URL).strip()
+    if value.startswith("https://"):
+        return value
+    if value.startswith("http://"):
+        return "https://" + value[len("http://") :]
+    return "https://" + value.lstrip("/")
 
 
 def project_root(start: Path | None = None) -> Path:

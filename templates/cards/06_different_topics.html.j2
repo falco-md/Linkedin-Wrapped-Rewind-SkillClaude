@@ -11,9 +11,9 @@
     <div style="display:flex;flex-direction:column;gap:76px;margin-top:64px">
 {% for item in posts %}
       <div style="display:flex;gap:36px;align-items:flex-start">
-        {{ m.shot(item, 268, 268, (3 if loop.first else -3), item.topic) }}
+        {{ m.shot(item, 268, 268, (3 if loop.first else -3), t.topic(item.topic)) }}
         <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:14px">
-          <div><span class="tag tag-light">{{ item.topic }}</span></div>
+          <div><span class="tag tag-light">{{ t.topic(item.topic) }}</span></div>
           <div style="font-size:38px;font-weight:800;font-stretch:86%;line-height:1.15"
                data-fit="lines" data-fit-lines="3" data-fit-min="26">{{ item.title }}</div>
           <div style="font-size:44px;font-weight:900;font-stretch:70%">

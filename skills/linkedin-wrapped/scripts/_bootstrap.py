@@ -44,6 +44,9 @@ def ensure_importable() -> None:
     if home:
         candidates.append(Path(home))
     here = Path(__file__).resolve()
+    # The packaged skill (scripts/package_skill.py) carries the project in
+    # <skill>/project/, next to these scripts.
+    candidates.append(here.parent.parent / "project")
     candidates += [*here.parents, *Path.cwd().resolve().parents, Path.cwd().resolve()]
 
     for candidate in candidates:
@@ -54,6 +57,6 @@ def ensure_importable() -> None:
 
     sys.exit(
         "Could not find the linkedin_wrapped package.\n"
-        "Clone github.com/falco-md/Linkedin-Wrapped-Rewind-SkillClaude and run `pip install -e .`,\n"
-        "or set LINKEDIN_WRAPPED_HOME to the repo folder."
+        "Clone https://github.com/falco-md/Linkedin-Wrapped-Rewind-SkillClaude and run\n"
+        "`pip install -e .`, or set LINKEDIN_WRAPPED_HOME to the repo folder."
     )

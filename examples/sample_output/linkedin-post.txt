@@ -6,11 +6,11 @@ My 2026 on LinkedIn, in ten cards.
 → 26 posts (2.2 a month)
 → Best month: November 2026 — 114 engagements (16% of the year)
 → Most-viewed post: “A national plan for physician scientists is overdue” — 3,140 impressions
-→ Topic that landed best: Teaching & guides (3.8%)
+→ Topic that landed best: Milestones (3.0%)
 
-Not one of these numbers was typed by hand. They all come straight out of my LinkedIn analytics export, read by a small open-source tool I built to turn that file into a carousel.
+Not one of these numbers was typed by hand. They all come straight out of my LinkedIn analytics export, read by linkedin-wrapped, a small open-source tool by Wilson Falco, M.D., that turns that file into a carousel.
 
-The code is MIT-licensed and runs entirely on your own machine — your export never leaves it: github.com/falco-md/Linkedin-Wrapped-Rewind-SkillClaude
+The code is MIT-licensed and runs entirely on your own machine — your export never leaves it: https://github.com/falco-md/Linkedin-Wrapped-Rewind-SkillClaude
 
 Make your own: clone the repo, or screenshot the last card and ask your Claude to download the linkedin-wrapped skill.
 

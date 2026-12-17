@@ -15,7 +15,7 @@ lang: en
 
 # Printed in the terminal box on card 10.
 # Impresso na caixa de terminal do card 10.
-repo_url: "github.com/falco-md/Linkedin-Wrapped-Rewind-SkillClaude"
+repo_url: "https://github.com/falco-md/Linkedin-Wrapped-Rewind-SkillClaude"
 
 # Circular photo on the cover. Any local image; cropped to a circle.
 # Foto circular da capa. Qualquer imagem local; recortada em círculo.
@@ -105,3 +105,10 @@ caption:
   # #LinkedinRewindTemplateU. Set to false to leave them out.
   # As duas tags que identificam este template. Use false para removê-las.
   include_template_hashtags: true
+
+  # The caption credits the tool to its author ("an open-source tool by Wilson
+  # Falco, M.D."). Only the template's author should set this to true, which
+  # switches it to "a tool I built".
+  # A legenda credita a ferramenta ao autor. Só o autor do template deve usar
+  # true, que troca o texto para "uma ferramenta que montei".
+  i_built_the_tool: false

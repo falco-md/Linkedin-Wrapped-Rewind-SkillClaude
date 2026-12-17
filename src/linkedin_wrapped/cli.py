@@ -104,7 +104,8 @@ def cmd_build(args: argparse.Namespace) -> int:
     metrics_path = write_metrics(metrics, out / "metrics.json")
     _ok(f"Wrote {metrics_path}")
 
-    caption_path = _write_caption(metrics, config, out)
+    only = args.only.split(",") if args.only else None
+    caption_path = _write_caption(metrics, config, out, only=only)
     _ok(f"Wrote {caption_path} (the post text, with hashtags)")
 
     if args.metrics_only:
@@ -114,7 +115,7 @@ def cmd_build(args: argparse.Namespace) -> int:
         metrics,
         out,
         config,
-        only=args.only.split(",") if args.only else None,
+        only=only,
         make_pdf=not args.no_pdf,
         scale=args.scale,
     )
@@ -127,12 +128,18 @@ def cmd_build(args: argparse.Namespace) -> int:
     return 0
 
 
-def _write_caption(metrics: dict[str, Any], config: dict[str, Any], out: Path) -> Path:
+def _write_caption(
+    metrics: dict[str, Any],
+    config: dict[str, Any],
+    out: Path,
+    *,
+    only: list[str] | None = None,
+) -> Path:
     from .caption import build_caption
 
     out.mkdir(parents=True, exist_ok=True)
     destination = out / "linkedin-post.txt"
-    destination.write_text(build_caption(metrics, config), encoding="utf-8")
+    destination.write_text(build_caption(metrics, config, only=only), encoding="utf-8")
     return destination
 
 

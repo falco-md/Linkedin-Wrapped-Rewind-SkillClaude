@@ -42,17 +42,17 @@ def main() -> int:
 
     if args.topics:
         print("\nProposed topics — confirm or correct these before rendering:")
-        print(f"  {'date':<12} {'topic':<22} {'impr':>7} {'eng':>5}  title")
+        print(f"  {'post id':<20} {'date':<12} {'topic':<22} {'impr':>7} {'eng':>5}  title")
         for post in metrics["posts"]:
             if not post["in_period"]:
                 continue
             print(
-                f"  {post['date'] or '—':<12} {post['topic']:<22} "
+                f"  {post['id'] or '—':<20} {post['date'] or '—':<12} {post['topic']:<22} "
                 f"{post['impressions'] or 0:>7} {post['engagements'] or 0:>5}  "
                 f"{post['title'][:52]}"
             )
         print("\n  Corrections go in config.yaml under post_topics / post_titles,")
-        print("  keyed by the post id (the digits in the URL) or the full URL.")
+        print("  keyed by the post id in the first column (or the full URL).")
     return 0
 
 

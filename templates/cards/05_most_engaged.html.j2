@@ -9,14 +9,16 @@
 {% block stage %}
 {% if post %}
     <p class="kicker">{{ t.s('most_engaged_label') }}</p>
-    <div style="margin-top:22px"><span class="tag">{{ post.topic }}</span></div>
+    <div style="margin-top:22px"><span class="tag">{{ t.topic(post.topic) }}</span></div>
     <p class="lead" style="margin-top:24px;font-weight:700;max-width:700px"
        data-fit="lines" data-fit-lines="2" data-fit-min="30">
       {{ post.hashtags | join(' ') if post.hashtags else post.title }}
     </p>
     <p class="mega mega-md" style="margin-top:28px" data-fit data-fit-min="130">{{ t.num(post.engagements) }}</p>
     <p class="lead" style="margin-top:var(--mega-gap);font-weight:800">{{ t.s('engagements_unit') }}</p>
-    <p class="note" style="margin-top:18px;font-size:34px;font-weight:600;max-width:640px;color:var(--fg)"
+    {# 540px keeps the sentence clear of the image stack on the right, which
+       starts around x=640; Portuguese runs longer than English here. #}
+    <p class="note" style="margin-top:18px;font-size:34px;font-weight:600;max-width:540px;color:var(--fg)"
        data-fit="lines" data-fit-lines="4" data-fit-min="26">
       {{ t.s('most_engaged_line',
              impressions=t.num(post.impressions),
@@ -26,8 +28,8 @@
     <p class="note" style="margin-top:18px;font-size:30px;font-weight:700">{{ t.date(post.date) }}</p>
 
     <div class="shot-stack" style="position:absolute;right:-24px;bottom:72px;width:372px;height:392px">
-      {{ m.shot(second_image or post, 300, 300, 6, post.topic) }}
-      <div style="position:absolute;left:60px;top:70px">{{ m.shot(post, 300, 300, -4, post.topic) }}</div>
+      {{ m.shot(second_image or post, 300, 300, 6, t.topic(post.topic)) }}
+      <div style="position:absolute;left:60px;top:70px">{{ m.shot(post, 300, 300, -4, t.topic(post.topic)) }}</div>
     </div>
 {% endif %}
 {% endblock %}
